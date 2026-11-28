@@ -17,63 +17,28 @@ export const LOCALE_SHORT_LABELS: Record<Locale, string> = {
 
 export const LANG_STORAGE_KEY = 'qianyi_lang';
 
-export function normalizeLocale(raw: string | null | undefined): Locale | null {
-  if (!raw) return null;
-  const v = raw.trim().toLowerCase();
-  if (v === 'zh' || v.startsWith('zh-')) return 'zh';
-  if (v === 'en' || v.startsWith('en-')) return 'en';
-  if (v === 'ja' || v === 'jp' || v.startsWith('ja-')) return 'ja';
-  if (v === 'ko' || v === 'kr' || v.startsWith('ko-')) return 'ko';
-  if (v === 'es' || v.startsWith('es-')) return 'es';
-  if (v === 'pt' || v === 'br' || v.startsWith('pt-')) return 'pt';
-  if (v === 'ru' || v.startsWith('ru-')) return 'ru';
-  if (v === 'de' || v.startsWith('de-')) return 'de';
-  return null;
+export function normalizeLocale(_raw: string | null | undefined): Locale {
+  return 'en';
 }
 
-export function localeToPath(locale: Locale): string {
-  return locale === 'zh' ? '/' : `/${locale}/`;
+export function localeToPath(_locale: Locale): string {
+  return '/en/';
 }
 
-export function detectLocaleFromPath(pathname: string): Locale | null {
-  const p = (pathname || '/').toLowerCase();
-  if (p === '/en' || p.startsWith('/en/')) return 'en';
-  if (p === '/ja' || p.startsWith('/ja/')) return 'ja';
-  if (p === '/ko' || p.startsWith('/ko/')) return 'ko';
-  if (p === '/es' || p.startsWith('/es/')) return 'es';
-  if (p === '/pt' || p.startsWith('/pt/')) return 'pt';
-  if (p === '/ru' || p.startsWith('/ru/')) return 'ru';
-  if (p === '/de' || p.startsWith('/de/')) return 'de';
-  return null;
+export function detectLocaleFromPath(_pathname: string): Locale {
+  return 'en';
 }
 
 export function detectInitialLocale(): Locale {
-  try {
-    const param = new URLSearchParams(window.location.search).get('lang');
-    const fromQuery = normalizeLocale(param);
-    if (fromQuery) {
-      localStorage.setItem(LANG_STORAGE_KEY, fromQuery);
-      return fromQuery;
-    }
-    const fromPath = detectLocaleFromPath(window.location.pathname);
-    if (fromPath) {
-      return fromPath;
-    }
-    const saved = normalizeLocale(localStorage.getItem(LANG_STORAGE_KEY));
-    if (saved) return saved;
-  } catch {
-    // Ignore storage/URL access errors in restricted contexts
-  }
-  return 'zh';
+  return 'en';
 }
 
-export function persistLocale(locale: Locale): void {
+export function persistLocale(_locale: Locale): void {
   try {
-    localStorage.setItem(LANG_STORAGE_KEY, locale);
-    const targetPath = localeToPath(locale);
+    localStorage.setItem(LANG_STORAGE_KEY, 'en');
     const url = new URL(window.location.href);
     url.searchParams.delete('lang');
-    url.pathname = targetPath;
+    url.pathname = '/en/';
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   } catch {
     // Ignore restricted history/storage environments
