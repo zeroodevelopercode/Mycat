@@ -639,7 +639,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                         startService(intent)
                     }
                 }
-                Toast.makeText(this@MainActivity, "已Reset floating position", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Floating position reset", Toast.LENGTH_SHORT).show()
             }
         })
         styleCard.addView(resetPosRow)
@@ -685,7 +685,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         swTypingSound = addSwitchRow(
             switchCard,
             "⌨️ Typing and mouse sound effects",
-            "敲击键盘时同步播放柔和机械按键音效（默认Off）"
+            "Soft mechanical key sounds play while typing (off by default)"
         ) { checked ->
             KuroPrefs.setTypingSoundEnabled(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -996,7 +996,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         }
 
         if (running) {
-            mainToggleBtn.text = "⏹ Off桌面悬浮桌宠"
+            mainToggleBtn.text = "⏹ Stop floating desktop pet"
             mainToggleBtn.setTextColor(0xFFFF9696.toInt())
             mainToggleBtn.background = roundedBg(0x2BFF5C5C, 16, 0x66FF5C5C, 1)
         } else {
