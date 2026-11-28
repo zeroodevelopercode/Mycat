@@ -16,8 +16,8 @@
             id="btn-header-admin"
             data-action="restart-admin"
             type="button"
-            data-i18n-title="Restart as Administrator (For Games)"
-            title="以管理员身份重启（捕获游戏键鼠）"
+            data-i18n-title="menu.admin_restart"
+            title="Restart as Administrator (for games)"
             aria-label="Restart as Administrator"
           >
             <svg class="icon-shield" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -34,7 +34,7 @@
             data-action="toggle-lock"
             type="button"
             data-i18n-title="menu.toggle_lock"
-            title="锁定鼠标穿透（Alt 解锁）"
+            title="Click-through lock (hold Alt to unlock)"
             aria-label="Click-through lock"
           >
             <svg class="icon-unlocked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -50,8 +50,8 @@
             class="menu-close-btn"
             id="btn-close-menu"
             type="button"
-            data-i18n-title="Close menu (Esc)"
-            title="关闭菜单 (Esc)"
+            data-i18n-title="menu.close_title"
+            title="Close menu (Esc)"
             aria-label="Close"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -94,7 +94,7 @@
           <section class="menu-card">
             <div class="card-head">
               <span class="card-title" data-i18n="menu.section_breed">Character</span>
-              <span class="card-chip" data-i18n-title="Customizable with AI via MCP" title="支持通过 MCP 让 AI 定制专属外观">MCP</span>
+              <span class="card-chip" data-i18n-title="menu.breed_mcp_title" title="Customizable with AI via MCP">MCP</span>
             </div>
             <div class="breed-chips" id="breed-pills"></div>
           </section>
@@ -107,8 +107,8 @@
                 class="scale-value-btn"
                 id="scale-value"
                 type="button"
-                data-i18n-title="Click to reset to 100%"
-                title="点击复位 100%"
+                data-i18n-title="menu.scale_reset_title"
+                title="Click to reset to 100%"
               >100%</button>
             </div>
             <div class="scale-slider-wrap">
@@ -134,8 +134,8 @@
                 class="scale-value-btn"
                 id="opacity-value"
                 type="button"
-                data-i18n-title="Click to reset to 100%"
-                title="点击复位 100%"
+                data-i18n-title="menu.opacity_reset_title"
+                title="Click to reset to 100%"
               >100%</button>
             </div>
             <div class="scale-slider-wrap">
@@ -168,17 +168,17 @@
                   class="seg-btn active"
                   data-rendermode="3d"
                   data-i18n="menu.render_3d_short"
-                  data-i18n-title="Three.js 3D volumetric figurine"
+                  data-i18n-title="menu.render_3d_title"
                   type="button"
-                  title="Three.js 真 3D 体积光影手办"
+                  title="Three.js 3D volumetric figurine"
                 >3D</button>
                 <button
                   class="seg-btn"
                   data-rendermode="2d"
                   data-i18n="menu.render_2d_short"
-                  data-i18n-title="Classic hand-drawn 2D canvas"
+                  data-i18n-title="menu.render_2d_title"
                   type="button"
-                  title="经典 2D 矢量手绘，极简省电"
+                  title="Classic hand-drawn 2D canvas"
                 >2D</button>
               </div>
             </div>
@@ -186,11 +186,11 @@
             <div class="setting-row" id="collar-row">
               <span class="setting-label" data-i18n="menu.collar_short">Collar Bell</span>
               <div class="collar-swatches" role="radiogroup" aria-label="Collar color">
-                <button class="collar-swatch swatch-none active" data-collar="none" data-i18n-title="Off" title="无" aria-label="None" type="button"></button>
-                <button class="collar-swatch swatch-red" data-collar="red" data-i18n-title="Red" title="红" aria-label="Red" type="button"></button>
-                <button class="collar-swatch swatch-blue" data-collar="blue" data-i18n-title="Blue" title="蓝" aria-label="Blue" type="button"></button>
-                <button class="collar-swatch swatch-pink" data-collar="pink" data-i18n-title="Pink" title="粉" aria-label="Pink" type="button"></button>
-                <button class="collar-swatch swatch-green" data-collar="green" data-i18n-title="Green" title="绿" aria-label="Green" type="button"></button>
+                <button class="collar-swatch swatch-none active" data-collar="none" data-i18n-title="menu.collar_none" title="Off" aria-label="None" type="button"></button>
+                <button class="collar-swatch swatch-red" data-collar="red" data-i18n-title="menu.collar_red" title="Red" aria-label="Red" type="button"></button>
+                <button class="collar-swatch swatch-blue" data-collar="blue" data-i18n-title="menu.collar_blue" title="Blue" aria-label="Blue" type="button"></button>
+                <button class="collar-swatch swatch-pink" data-collar="pink" data-i18n-title="menu.collar_pink" title="Pink" aria-label="Pink" type="button"></button>
+                <button class="collar-swatch swatch-green" data-collar="green" data-i18n-title="menu.collar_green" title="Green" aria-label="Green" type="button"></button>
               </div>
             </div>
 
@@ -334,14 +334,14 @@
             </div>
 
             <div class="sys-action-row" id="sys-action-row">
-              <button class="sub-action-btn" data-action="reset-pos" type="button" data-i18n-title="Reset to Bottom-Right" title="重置位置到右下角">
+              <button class="sub-action-btn" data-action="reset-pos" type="button" data-i18n-title="menu.reset_pos" title="Reset to bottom-right">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
                   <path d="M3 3v5h5"></path>
                 </svg>
                 <span data-i18n="menu.reset_pos_short">Reset Pos</span>
               </button>
-              <button class="sub-action-btn" data-action="desktop-shortcut" id="btn-desktop-shortcut" type="button" data-i18n-title="Create Desktop Shortcut" title="创建桌面图标">
+              <button class="sub-action-btn" data-action="desktop-shortcut" id="btn-desktop-shortcut" type="button" data-i18n-title="menu.desktop_shortcut" title="Create desktop shortcut">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 5v14M5 12h14"></path>
                 </svg>
@@ -354,8 +354,8 @@
               data-action="restart-admin"
               id="btn-restart-admin"
               type="button"
-              data-i18n-title="Restart as Administrator (For Games)"
-              title="以管理员身份重启（捕获游戏键鼠）"
+              data-i18n-title="menu.admin_restart"
+              title="Restart as Administrator (for games)"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path>
@@ -367,8 +367,8 @@
               data-action="mac-input-diag"
               id="btn-mac-input-diag"
               type="button"
-              data-i18n-title="Input Monitoring Diagnostics"
-              title="输入监控诊断（修复按键无响应）"
+              data-i18n-title="menu.mac_input_diag"
+              title="Input Monitoring Diagnostics"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path>
@@ -459,7 +459,7 @@
                 <span class="toggle-label" data-i18n="menu.live_hide_pet">Live Only (Hide Desktop Cat)</span>
                 <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
               </button>
-              <div class="live-guide-hint" data-i18n="menu.live_guide_hint">Window Capture &quot;KuroCat Live&quot; → Chroma Key</div>
+              <div class="live-guide-hint" data-i18n="menu.live_guide_hint">Window Capture "KuroCat Live" → Chroma Key</div>
             </div>
           </section>
         </div>
