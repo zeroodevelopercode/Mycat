@@ -177,14 +177,14 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             typeface = Typeface.DEFAULT_BOLD
         })
         titleCol.addView(TextView(this).apply {
-            text = "v5.1.3 · 透明悬浮打字桌宠 · 免费开源"
+            text = "v5.1.3 · Transparent floating typing pet · Free and open source"
             setTextColor(0xFF8F9DB5.toInt())
             textSize = 12.5f
             setPadding(0, dp(2), 0, 0)
         })
         header.addView(titleCol)
         header.addView(TextView(this).apply {
-            text = "7款皮肤"
+            text = "7 skins"
             setTextColor(0xFF0B0E15.toInt())
             textSize = 12f
             typeface = Typeface.DEFAULT_BOLD
@@ -201,7 +201,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
         }
         val loadingLabel = TextView(this).apply {
-            text = "🐈‍⬛ 正在唤醒小黑猫..."
+            text = "🐈‍⬛ Waking up KuroCat..."
             setTextColor(0xFF8F9DB5.toInt())
             textSize = 13.5f
             gravity = Gravity.CENTER
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         }
         previewCard.addView(loadingLabel)
         val previewBadge = TextView(this).apply {
-            text = "实时预览 · 点鼻子/下巴/尾巴或滑动摸头"
+            text = "Live preview · Tap the nose, chin, or tail, or swipe to pet"
             setTextColor(0xFFA9B7CE.toInt())
             textSize = 11.5f
             background = roundedBg(0x9910141F.toInt(), 99, 0x26FFFFFF, 1)
@@ -329,7 +329,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
 
         // Primary Start / Stop Floating Pet Button
         mainToggleBtn = TextView(this).apply {
-            text = "🚀 开启桌面悬浮桌宠"
+            text = "🚀 Start floating desktop pet"
             gravity = Gravity.CENTER
             textSize = 16.5f
             typeface = Typeface.DEFAULT_BOLD
@@ -347,12 +347,12 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         root.addView(mainToggleBtn)
 
         // 2-Step Permission Setup Card
-        val permCard = makeCard(root, "两步开启完整体验（仅首次需要）")
+        val permCard = makeCard(root, "Two steps to enable the full experience (first-time setup only)")
         val (ovBadge, ovBtn) = addPermissionRow(
             permCard,
-            "1. 悬浮窗权限",
-            "让小猫 / 鲸鱼娘透明置顶显示在微信、小红书、桌面等任意页面上层",
-            "去开启"
+            "1. Display over other apps",
+            "Keep the cat / whale companion transparent and on top of any app or screen",
+            "Enable"
         ) {
             val intent = Intent(
                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -367,18 +367,18 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
 
         val (a11yBadge, a11yBtn) = addPermissionRow(
             permCard,
-            "2. 无障碍打字联动（推荐）",
-            "感知任意 App 打字节奏与密码框自动闭眼捂眼（绝不读取/上传文本）",
-            "去开启"
+            "2. Accessibility typing sync (recommended)",
+            "Syncs typing activity and automatically covers the pet's eyes in password fields (text is never read or uploaded)",
+            "Enable"
         ) {
-            Toast.makeText(this, "请在「已下载的应用 / 已安装的服务」中开启 KuroCat", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Enable KuroCat under Downloaded apps / Installed services", Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
         a11yStatusBadge = a11yBadge
         a11yPermBtn = a11yBtn
 
         // Skin Picker Card
-        val skinCard = makeCard(root, "切换外观（6 款猫咪 + 🐳 大肥鱼鲸鱼娘）")
+        val skinCard = makeCard(root, "Choose a look (6 cats + 🐳 BigFish whale companion)")
         val skinScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
         }
@@ -411,7 +411,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         skinCard.addView(skinScroll)
 
         // Keyboard Layout & Scale Card
-        val styleCard = makeCard(root, "键盘配列、方向与悬浮大小")
+        val styleCard = makeCard(root, "Keyboard layout, orientation, and floating pet size")
 
         val segRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -420,22 +420,22 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
         }
-        btnLayout65 = makeSegButton("65% 紧凑") {
+        btnLayout65 = makeSegButton("65% Compact") {
             KuroPrefs.setLayout(this, "65")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
         }
-        btnLayout108 = makeSegButton("108 全尺寸") {
+        btnLayout108 = makeSegButton("108 Full-size") {
             KuroPrefs.setLayout(this, "108")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
         }
-        btnOrientCat = makeSegButton("面向猫咪") {
+        btnOrientCat = makeSegButton("Cat-facing") {
             KuroPrefs.setOrientation(this, "cat")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
         }
-        btnOrientViewer = makeSegButton("面向观众") {
+        btnOrientViewer = makeSegButton("Viewer-facing") {
             KuroPrefs.setOrientation(this, "viewer")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
@@ -448,7 +448,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         styleCard.addView(segRow)
 
         val tailLabel = TextView(this).apply {
-            text = "尾巴拍键模式"
+            text = "Tail typing mode"
             setTextColor(0xFFE6ECF7.toInt())
             textSize = 13.5f
             layoutParams = LinearLayout.LayoutParams(
@@ -469,17 +469,17 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 topMargin = dp(8)
             }
         }
-        btnTailSmart = makeSegButton("智能") {
+        btnTailSmart = makeSegButton("Smart") {
             KuroPrefs.setTailKeyMode(this, "smart")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
         }
-        btnTailEdge = makeSegButton("边缘") {
+        btnTailEdge = makeSegButton("Edge") {
             KuroPrefs.setTailKeyMode(this, "edge")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
         }
-        btnTailOff = makeSegButton("关闭") {
+        btnTailOff = makeSegButton("Off") {
             KuroPrefs.setTailKeyMode(this, "off")
             KuroEventBus.postSettingsChanged()
             refreshAllUi()
@@ -500,7 +500,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
         }
         scaleHeader.addView(TextView(this).apply {
-            text = "悬浮桌宠缩放大小（点数值重置）"
+            text = "Floating pet scale (tap the value to reset)"
             setTextColor(0xFFE6ECF7.toInt())
             textSize = 14f
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -516,7 +516,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 KuroPrefs.setScale(this@MainActivity, 0.78f)
                 KuroEventBus.postSettingsChanged()
                 refreshAllUi()
-                Toast.makeText(this@MainActivity, "已恢复默认缩放 78%", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Scale reset to default: 78%", Toast.LENGTH_SHORT).show()
             }
         }
         scaleHeader.addView(scaleValueText)
@@ -557,7 +557,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
         }
         opacityHeader.addView(TextView(this).apply {
-            text = "悬浮桌宠不透明度（点数值重置）"
+            text = "Floating pet opacity (tap the value to reset)"
             setTextColor(0xFFE6ECF7.toInt())
             textSize = 14f
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
@@ -573,7 +573,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 KuroPrefs.setOpacity(this@MainActivity, 1.0f)
                 KuroEventBus.postSettingsChanged()
                 refreshAllUi()
-                Toast.makeText(this@MainActivity, "已恢复默认不透明度 100%", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Opacity reset to default: 100%", Toast.LENGTH_SHORT).show()
             }
         }
         opacityHeader.addView(opacityValueText)
@@ -614,7 +614,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
         }
         resetPosRow.addView(TextView(this).apply {
-            text = "拖动跑偏时可一键回到默认角落"
+            text = "Return to the default corner if the pet gets moved out of place"
             setTextColor(0xFF8C9AB3.toInt())
             textSize = 12f
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
@@ -622,7 +622,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
         })
         resetPosRow.addView(TextView(this).apply {
-            text = "重置悬浮位置"
+            text = "Reset floating position"
             setTextColor(0xFFDCE4F2.toInt())
             textSize = 12.5f
             typeface = Typeface.DEFAULT_BOLD
@@ -639,17 +639,17 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                         startService(intent)
                     }
                 }
-                Toast.makeText(this@MainActivity, "已重置悬浮位置", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "已Reset floating position", Toast.LENGTH_SHORT).show()
             }
         })
         styleCard.addView(resetPosRow)
 
         // Switches Card
-        val switchCard = makeCard(root, "互动与隐私开关")
+        val switchCard = makeCard(root, "Interaction and privacy")
         swTouchThrough = addSwitchRow(
             switchCard,
-            "🔒 锁定触摸穿透（不挡打字与点击）",
-            "开启后手指可穿透小猫操作下方 App；下拉通知栏点「解锁穿透」即可随时拖动"
+            "🔒 Enable touch-through mode (does not block typing or taps)",
+            "When enabled, touch passes through the pet to the app below. Open the notification shade and tap “Unlock touch-through” to drag the pet again."
         ) { checked ->
             KuroPrefs.setTouchThroughLocked(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -657,8 +657,8 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swPrivacy = addSwitchRow(
             switchCard,
-            "🙈 输密码自动闭眼 / 捂眼防偷窥",
-            "切入密码输入框时猫咪自动闭眼、大肥鱼双手捂眼并隐藏按键气泡"
+            "🙈 Automatically close / cover eyes in password fields",
+            "When a password field is focused, the cat closes its eyes and BigFish covers its eyes; key bubbles are hidden."
         ) { checked ->
             KuroPrefs.setPrivacyGuardEnabled(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -666,8 +666,8 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swBubbles = addSwitchRow(
             switchCard,
-            "💬 显示悬浮 3D 按键气泡",
-            "敲击键盘时在头顶弹出可爱键帽气泡"
+            "💬 Show floating 3D key bubbles",
+            "Cute keycap bubbles appear above the pet while typing."
         ) { checked ->
             KuroPrefs.setShowKeyBubbles(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -675,8 +675,8 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swSound = addSwitchRow(
             switchCard,
-            "🔊 摸头呼噜声",
-            "单击悬浮小猫或预览画布摸头时播放真猫温柔呼噜声"
+            "🔊 Purring sound when petted",
+            "Tap the floating cat or pet it in the preview to play a gentle purring sound."
         ) { checked ->
             KuroPrefs.setSoundEnabled(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -684,8 +684,8 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swTypingSound = addSwitchRow(
             switchCard,
-            "⌨️ 打字键鼠音效",
-            "敲击键盘时同步播放柔和机械按键音效（默认关闭）"
+            "⌨️ Typing and mouse sound effects",
+            "敲击键盘时同步播放柔和机械按键音效（默认Off）"
         ) { checked ->
             KuroPrefs.setTypingSoundEnabled(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -693,8 +693,8 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swHeadphones = addSwitchRow(
             switchCard,
-            "🎧 电竞耳机",
-            "为猫咪戴上发光电竞耳机（支持 6 款猫咪皮肤）"
+            "🎧 Gaming headset",
+            "Give the cat a glowing gaming headset (supports all 6 cat skins)."
         ) { checked ->
             KuroPrefs.setHeadphonesEnabled(this, checked)
             KuroEventBus.postSettingsChanged()
@@ -702,17 +702,17 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         addDivider(switchCard)
         swFpsEco = addSwitchRow(
             switchCard,
-            "🔋 30 FPS 省电模式",
-            "降低后台悬浮帧率，长时间挂机更省电"
+            "🔋 30 FPS battery saver",
+            "Reduce the background frame rate to save power during long sessions."
         ) { checked ->
             KuroPrefs.setFpsCap(this, if (checked) 30 else 0)
             KuroEventBus.postSettingsChanged()
         }
 
         // Built-in Live Test Card (works immediately even before enabling Accessibility!)
-        val testCard = makeCard(root, "现场测试打字 & 密码捂眼")
+        val testCard = makeCard(root, "Test typing and password privacy")
         val normalInput = EditText(this).apply {
-            hint = "在这里随便打几个字，看看上方小猫/鲸鱼娘同步敲键盘…"
+            hint = "Type a few characters here to see the cat / whale companion type along above…"
             setHintTextColor(0xFF6B7791.toInt())
             setTextColor(0xFFF4F6FA.toInt())
             textSize = 13.5f
@@ -741,7 +741,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         testCard.addView(normalInput)
 
         val pwdInput = EditText(this).apply {
-            hint = "点这里测试输入密码：猫咪自动闭眼 / 大肥鱼捂眼…"
+            hint = "Tap here to test password input: the cat closes its eyes / BigFish covers its eyes…"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             setHintTextColor(0xFF6B7791.toInt())
             setTextColor(0xFFF4F6FA.toInt())
@@ -774,7 +774,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
 
         // Footer Tip
         root.addView(TextView(this).apply {
-            text = "悬浮手势：按住拖动移位 · 单击猫头摸头呼噜 · 双击打开设置\n免费开源 · 官网：kurocat.org"
+            text = "Gestures: hold and drag to move · tap the cat to pet it · double-tap to open settings\nFree and open source · Website: kurocat.org"
             gravity = Gravity.CENTER
             setTextColor(0xFF6F7B94.toInt())
             textSize = 11.5f
@@ -846,7 +846,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             typeface = Typeface.DEFAULT_BOLD
         })
         val badge = TextView(this).apply {
-            text = "未开启"
+            text = "Disabled"
             textSize = 11f
             typeface = Typeface.DEFAULT_BOLD
             setPadding(dp(7), dp(2), dp(7), dp(2))
@@ -943,7 +943,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             return
         }
         if (!canDraw) {
-            Toast.makeText(this, "请先授予「悬浮窗权限」后再开启悬浮桌宠", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Grant the Display over other apps permission before starting the floating pet", Toast.LENGTH_SHORT).show()
             startActivity(
                 Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -964,43 +964,43 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
         val running = KuroEventBus.overlayRunning.get()
 
         if (hasOverlay) {
-            overlayStatusBadge.text = "✓ 已开启"
+            overlayStatusBadge.text = "✓ Enabled"
             overlayStatusBadge.setTextColor(0xFF0B0E15.toInt())
             overlayStatusBadge.background = roundedBg(0xFFC8F538.toInt(), 99)
-            overlayPermBtn.text = "已就绪"
+            overlayPermBtn.text = "Ready"
             overlayPermBtn.setTextColor(0xFF9AA8C0.toInt())
             overlayPermBtn.background = roundedBg(0x18FFFFFF, 10)
         } else {
-            overlayStatusBadge.text = "必选"
+            overlayStatusBadge.text = "Required"
             overlayStatusBadge.setTextColor(0xFFFFD859.toInt())
             overlayStatusBadge.background = roundedBg(0x26FFD859, 99)
-            overlayPermBtn.text = "去开启"
+            overlayPermBtn.text = "Enable"
             overlayPermBtn.setTextColor(0xFF0B0E15.toInt())
             overlayPermBtn.background = roundedBg(0xFFC8F538.toInt(), 10)
         }
 
         if (hasA11y) {
-            a11yStatusBadge.text = "✓ 已开启"
+            a11yStatusBadge.text = "✓ Enabled"
             a11yStatusBadge.setTextColor(0xFF0B0E15.toInt())
             a11yStatusBadge.background = roundedBg(0xFF5CC8FF.toInt(), 99)
-            a11yPermBtn.text = "已就绪"
+            a11yPermBtn.text = "Ready"
             a11yPermBtn.setTextColor(0xFF9AA8C0.toInt())
             a11yPermBtn.background = roundedBg(0x18FFFFFF, 10)
         } else {
-            a11yStatusBadge.text = "未开启"
+            a11yStatusBadge.text = "Disabled"
             a11yStatusBadge.setTextColor(0xFF9AA8C0.toInt())
             a11yStatusBadge.background = roundedBg(0x1AFFFFFF, 99)
-            a11yPermBtn.text = "去开启"
+            a11yPermBtn.text = "Enable"
             a11yPermBtn.setTextColor(0xFF0B0E15.toInt())
             a11yPermBtn.background = roundedBg(0xFF5CC8FF.toInt(), 10)
         }
 
         if (running) {
-            mainToggleBtn.text = "⏹ 关闭桌面悬浮桌宠"
+            mainToggleBtn.text = "⏹ Off桌面悬浮桌宠"
             mainToggleBtn.setTextColor(0xFFFF9696.toInt())
             mainToggleBtn.background = roundedBg(0x2BFF5C5C, 16, 0x66FF5C5C, 1)
         } else {
-            mainToggleBtn.text = "🚀 开启桌面悬浮桌宠"
+            mainToggleBtn.text = "🚀 Start floating desktop pet"
             mainToggleBtn.setTextColor(0xFF0B0E15.toInt())
             mainToggleBtn.background = roundedBg(0xFFC8F538.toInt(), 16)
         }
