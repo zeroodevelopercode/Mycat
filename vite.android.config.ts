@@ -10,7 +10,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
     rollupOptions: {
       input: {
-        index: resolve(__dirname, 'android-web.html'),
+        'android-web': resolve(__dirname, 'android-web.html'),
       },
     },
   },
