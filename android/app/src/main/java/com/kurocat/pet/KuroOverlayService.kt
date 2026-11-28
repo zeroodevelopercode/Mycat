@@ -179,10 +179,10 @@ class KuroOverlayService : Service(), KuroPetListener {
             val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
             val ch = NotificationChannel(
                 CHANNEL_ID,
-                "KuroCat 悬浮桌宠常驻服务",
+                "KuroCat floating pet service",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "保持悬浮小猫置顶显示，并在通知栏提供一键解锁穿透与切换皮肤快捷按钮"
+                description = "Keeps the floating cat on top and provides notification shortcuts to unlock touch-through mode and switch skins"
                 setShowBadge(false)
             }
             nm.createNotificationChannel(ch)
@@ -219,21 +219,21 @@ class KuroOverlayService : Service(), KuroPetListener {
 
         val curSkin = KuroPrefs.SKINS.find { it.id == KuroPrefs.getBreed(this) } ?: KuroPrefs.SKINS[0]
         val statusText = when {
-            petHidden -> "已隐藏 · 点击通知栏「显示」恢复"
-            locked -> "已锁定触摸穿透（不挡操作）· 下拉点「解锁穿透」即可拖动"
-            else -> "当前外观：${curSkin.emoji} ${curSkin.name} · 单击摸头 · 拖动移位 · 双击设置"
+            petHidden -> "Hidden · Tap “Show” in the notification to restore"
+            locked -> "Touch-through locked (does not block interaction) · Pull down and tap “Unlock touch-through” to drag"
+            else -> "Current look: ${curSkin.emoji} ${curSkin.name} · Tap to pet · Drag to move · Double-tap for settings"
         }
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_kurocat)
-            .setContentTitle("KuroCat 桌宠运行中")
+            .setContentTitle("KuroCat pet is running")
             .setContentText(statusText)
             .setOngoing(true)
             .setSilent(true)
             .setContentIntent(openAppIntent)
-            .addAction(0, if (locked) "解锁穿透" else "锁定穿透", lockPi)
-            .addAction(0, "换皮肤", skinPi)
-            .addAction(0, if (petHidden) "显示" else "隐藏", visPi)
+            .addAction(0, if (locked) "Unlock touch-through" else "Lock touch-through", lockPi)
+            .addAction(0, "Change skin", skinPi)
+            .addAction(0, if (petHidden) "Show" else "Hide", visPi)
             .build()
     }
 
