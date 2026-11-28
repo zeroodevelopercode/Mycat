@@ -60,8 +60,9 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return out;
 }
 
-export function localizeBreedName(id: string, fallbackName: string, _builtin?: boolean): string {
-  return FLAT_CATALOG[`breeds.${id}`] ?? fallbackName;
+export function localizeBreedName(id: string, fallbackName: string, builtin?: boolean): string {
+  if (builtin !== false) return FLAT_CATALOG[`breeds.${id}`] ?? fallbackName;
+  return fallbackName;
 }
 
 export function applyDomTranslations(root: Document | HTMLElement = document): void {
