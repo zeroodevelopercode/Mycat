@@ -6,12 +6,7 @@
     <sub>Built with Rust + Tauri v2 · 6 Cats + BigFish Whale-Girl · Password Privacy Guard · OBS Alpha Overlay · Built-in MCP Studio</sub>
   </p>
 
-  <p>
-    <a href="./README.md">🇨🇳 简体中文</a> &nbsp;·&nbsp;
-    <strong>🇺🇸 English</strong> &nbsp;·&nbsp;
-    <a href="./README.ja.md">🇯🇵 日本語</a> &nbsp;·&nbsp;
-    <a href="./README.ko.md">🇰🇷 한국어</a>
-  </p>
+  <p><strong>🇺🇸 English</strong></p>
 
   <p>
     <a href="https://kurocat.org/en/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
