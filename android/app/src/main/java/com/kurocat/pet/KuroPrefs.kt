@@ -14,13 +14,13 @@ object KuroPrefs {
     private const val PREF_NAME = "kurocat_prefs"
 
     val SKINS = listOf(
-        KuroSkinOption("black", "🐈‍⬛", "小黑猫", 0xFFC8F538.toInt()),
-        KuroSkinOption("ragdoll", "🐱", "布偶猫", 0xFF7AC7FF.toInt()),
-        KuroSkinOption("orange-tabby", "🍊", "大橘猫", 0xFFFFAE42.toInt()),
-        KuroSkinOption("calico", "🌸", "三花猫", 0xFFFF88B5.toInt()),
-        KuroSkinOption("tuxedo", "🐄", "奶牛猫", 0xFFD8E2F0.toInt()),
-        KuroSkinOption("siamese", "🤎", "暹罗猫", 0xFFD4A373.toInt()),
-        KuroSkinOption("dafeiyu", "🐳", "大肥鱼", 0xFF5CC8FF.toInt()),
+        KuroSkinOption("black", "🐈‍⬛", "Black Cat", 0xFFC8F538.toInt()),
+        KuroSkinOption("ragdoll", "🐱", "Ragdoll", 0xFF7AC7FF.toInt()),
+        KuroSkinOption("orange-tabby", "🍊", "Orange Tabby", 0xFFFFAE42.toInt()),
+        KuroSkinOption("calico", "🌸", "Calico", 0xFFFF88B5.toInt()),
+        KuroSkinOption("tuxedo", "🐄", "Tuxedo Cat", 0xFFD8E2F0.toInt()),
+        KuroSkinOption("siamese", "🤎", "Siamese", 0xFFD4A373.toInt()),
+        KuroSkinOption("dafeiyu", "🐳", "BigFish", 0xFF5CC8FF.toInt()),
     )
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
