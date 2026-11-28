@@ -55,7 +55,7 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   if (!vars) return raw;
   let out = raw;
   for (const [name, value] of Object.entries(vars)) {
-    out = out.replace(new RegExp(`\\\\{${name}\\\\}`, 'g'), String(value));
+    out = out.split(`{${name}}`).join(String(value));
   }
   return out;
 }
