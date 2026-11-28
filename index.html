@@ -11,12 +11,12 @@
     <div id="agent-bubble" class="agent-bubble hidden" role="status" aria-live="polite"></div>
 
     <div id="update-toast" class="update-toast hidden" role="status" aria-live="polite">
-      <span class="update-toast-text" id="update-toast-text">✨ New version available</span>
+      <span class="update-toast-text" id="update-toast-text">✨ 新版本</span>
       <button class="update-toast-btn hidden" id="btn-toast-install" data-i18n="toast.btn_install" type="button">Update Now</button>
       <button class="update-toast-btn hidden" id="btn-toast-unlock" data-i18n="toast.btn_unlock" type="button">Unlock</button>
       <button class="update-toast-btn hidden" id="btn-toast-admin" data-i18n="toast.btn_admin" type="button">Run as Admin</button>
       <button class="update-toast-btn secondary hidden" id="btn-toast-open" data-i18n="toast.btn_open" type="button">Open Release</button>
-      <button class="update-toast-close" id="btn-toast-close" type="button" data-i18n-title="Close menu (Esc)" title="关闭">×</button>
+      <button class="update-toast-close" id="btn-toast-close" type="button" data-i18n-title="menu.close_title" title="Close menu (Esc)">×</button>
     </div>
 
     <div id="tail-picker-bar" class="tail-picker-bar hidden" role="dialog" aria-label="Custom Tail Keys">
@@ -25,11 +25,11 @@
         id="btn-tail-cancel"
         type="button"
         aria-label="Close"
-        data-i18n-title="Close menu (Esc)"
-        title="关闭"
+        data-i18n-title="menu.close_title"
+        title="Close menu (Esc)"
       ></button>
       <div class="tail-picker-top">
-        <span class="tail-picker-title" id="tail-picker-title">🐾 Click keys on the keyboard to choose tail keys (4 selected)</span>
+        <span class="tail-picker-title" id="tail-picker-title">🐾 点击键盘勾选尾巴按键（已选 4 keys）</span>
         <button class="tail-picker-done" id="btn-tail-done" data-i18n="toast.tail_picker_done" type="button">Done</button>
       </div>
       <div class="tail-picker-actions">
@@ -87,7 +87,7 @@
         <span class="menu-check" id="chk-bubbles">✓</span>
       </button>
       <button class="menu-item" data-action="toggle-lock">
-        <span data-i18n="menu.toggle_lock">锁定鼠标穿透（Alt 解锁）</span>
+        <span data-i18n="menu.toggle_lock">Click-through lock (hold Alt to unlock)</span>
         <span class="menu-check" id="chk-lock"></span>
       </button>
       <button class="menu-item" data-action="toggle-sound">
@@ -150,7 +150,7 @@
       <div class="menu-scale-row">
         <div class="scale-header">
           <span class="menu-scale-label" data-i18n="menu.scale_label">Pet Scale</span>
-          <button class="scale-value-btn" id="scale-value" type="button" data-i18n-title="Click to reset to 100%" title="点击复位 100%">100%</button>
+          <button class="scale-value-btn" id="scale-value" type="button" data-i18n-title="menu.scale_reset_title" title="Click to reset to 100%">100%</button>
         </div>
         <div class="scale-slider-wrap">
           <input
@@ -172,7 +172,7 @@
       <div class="menu-scale-row">
         <div class="scale-header">
           <span class="menu-scale-label" data-i18n="menu.opacity_label">Opacity</span>
-          <button class="scale-value-btn" id="opacity-value" type="button" data-i18n-title="Click to reset to 100%" title="点击复位 100%">100%</button>
+          <button class="scale-value-btn" id="opacity-value" type="button" data-i18n-title="menu.opacity_reset_title" title="Click to reset to 100%">100%</button>
         </div>
         <div class="scale-slider-wrap">
           <input
